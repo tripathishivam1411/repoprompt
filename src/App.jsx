@@ -2,7 +2,7 @@ import { useState, useMemo, useRef } from 'react';
 import JSZip from 'jszip';
 
 import { BIN } from './constants/filters';
-import { tok, extOf, excludedByDefault, pool } from './utils/formatters';
+import { tok, extOf, excludedByDefault, pool, isTest } from './utils/formatters';
 import { parseRepo, ghApi, GhError } from './utils/github';
 import { buildOutput } from './utils/outputBuilders';
 import { walkEntry, stripRoot } from './utils/localFiles';
@@ -11,6 +11,7 @@ import { FileTree, buildNodes } from './components/tree/FileTree';
 import { GithubInput } from './components/github/GithubInput';
 import { DropZone } from './components/local/DropZone';
 import { OutputPreview } from './components/preview/OutputPreview';
+
 
 export default function App() {
   const [mode, setMode] = useState('github');
