@@ -42,13 +42,6 @@ export default function App() {
     setError('');
     setNotes([]);
   };
-  const handleBack = () => {
-  setFiles([]);
-  setNotes([]);
-  setError('');
-  setOff(new Set());
-  setClosed(new Set());
-};
 
   const finish = (list, nm, skipped, extra = []) => {
     list.sort((a, b) => a.path.localeCompare(b.path));
@@ -410,47 +403,49 @@ export default function App() {
           {n}
         </p>
       ))}
-      {/* Back Navigation Bar when files are loaded */}
-      {files.length > 0 && (
-        <div className="mt-6 flex items-center justify-between rounded-xl border border-line bg-panel px-4 py-2.5 shadow-sm">
-          <button
-            type="button"
-            onClick={handleBack}
-            className="group inline-flex items-center gap-2 rounded-lg border border-line bg-bg px-3 py-1.5 text-xs font-semibold text-ink transition hover:border-acc hover:text-acc"
-          >
-            <span className="transition-transform duration-150 group-hover:-translate-x-0.5">←</span>
-            <span>Back to source</span>
-          </button>
 
-          <div className="flex items-center gap-2 text-xs text-mute">
-            <span>Loaded:</span>
-            <span className="font-mono font-medium text-ink">{name}</span>
+      {files.length > 0 && (
+        <>
+          <div className="mt-6 flex items-center justify-between rounded-xl border border-line bg-panel px-4 py-2.5 shadow-sm">
+            <button
+              type="button"
+              onClick={() => {
+                setFiles([]);
+                setNotes([]);
+                setError('');
+                setOff(new Set());
+                setClosed(new Set());
+              }}
+              className="group inline-flex items-center gap-2 rounded-lg border border-line bg-bg px-3 py-1.5 text-xs font-semibold text-ink transition hover:border-acc hover:text-acc"
+            >
+              <span className="transition-transform duration-150 group-hover:-translate-x-0.5">←</span>
+              <span>Back to source</span>
+            </button>
+
+            <div className="flex items-center gap-2 text-xs text-mute">
+              <span>Loaded:</span>
+              <span className="font-mono font-medium text-ink">{name}</span>
+            </div>
           </div>
-        </div>
+
+          <div className="mt-4 grid gap-4 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+            <FileTree chosenCount={chosen.length} ctx={ctx} files={files} nodes={nodes} />
+            <OutputPreview
+              style={style}
+              setStyle={setStyle}
+              full={full}
+              setFull={setFull}
+              copied={copied}
+              onCopy={copy}
+              onDownload={download}
+              output={output}
+              ext={ext}
+              tokens={tokens}
+            />
+          </div>
+        </>
       )}
 
-      {/* Split Grid */}
-      {files.length > 0 && (
-        <div className="mt-4 grid gap-4 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
-          <FileTree chosenCount={chosen.length} ctx={ctx} files={files} nodes={nodes} />
-          <OutputPreview
-            style={style}
-            setStyle={setStyle}
-            full={full}
-            setFull={setFull}
-            copied={copied}
-            onCopy={copy}
-            onDownload={download}
-            output={output}
-            ext={ext}
-            tokens={tokens}
-          />
-        </div>
-      )}
-
-      
-
-      {/* Semantic Footer with Formal Copyright */}
       <footer className="mt-14 border-t border-line pt-6 pb-10 text-xs text-mute">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <p className="flex items-center gap-1">
@@ -469,10 +464,11 @@ export default function App() {
             <span>•</span>
             <span>Zero-Data Retention</span>
             <span>•</span>
-            <span>Built for ChatGPT, Claude &amp; Gemini</span>
+            <span>LLM Context Ready</span>
           </div>
         </div>
       </footer>
+
       <FeedbackModal isOpen={feedbackOpen} onClose={() => setFeedbackOpen(false)} />
     </div>
   );
