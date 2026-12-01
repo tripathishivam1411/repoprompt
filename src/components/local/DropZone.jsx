@@ -1,4 +1,4 @@
-import { Btn } from '../common/button';
+import { Btn } from '../common/Button';
 
 export function DropZone({ drag, onDragOver, onDragLeave, onDrop, busy, dirInputRef, zipInputRef, onDirPick, onZipPick }) {
   return (

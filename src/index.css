@@ -3,32 +3,38 @@
 @tailwind utilities;
 
 :root {
-  color-scheme: light;
-  --bg: #eceff3;
-  --panel: #fbfcfd;
-  --ink: #16212b;
-  --mute: #64717e;
-  --line: #d5dbe2;
-  --acc: #0e7c86;
+  /* High-Contrast Crisp Light Mode */
+  --bg: #ffffff;
+  --panel: #f8fafc;
+  --line: #e2e8f0;
+  --ink: #090d16;          /* Deep pitch black-blue: ultra sharp */
+  --mute: #475569;         /* High-contrast readable gray (passes WCAG AAA) */
+  --acc: #0284c7;          /* Crisp Ocean Blue */
   --accink: #ffffff;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    color-scheme: dark;
-    --bg: #0d151d;
-    --panel: #141f29;
-    --ink: #e4eaf0;
-    --mute: #8798a8;
-    --line: #25333f;
-    --acc: #3cc4cf;
-    --accink: #06232a;
-  }
+html.dark {
+  /* Crisp Dark Slate Mode */
+  --bg: #0b0f17;
+  --panel: #111827;
+  --line: #1f2937;
+  --ink: #f8fafc;          /* Pure bright off-white */
+  --mute: #94a3b8;         /* Clear silver gray */
+  --acc: #38bdf8;
+  --accink: #0b0f17;
+}
+
+/* Force Crisp Font Rendering (Removes blurred/shadowed letter rendering) */
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
 body {
   background: var(--bg);
   color: var(--ink);
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 :focus-visible {

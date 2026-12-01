@@ -1,4 +1,4 @@
-import { Btn } from '../common/button';
+import { Btn } from '../common/Button';
 
 export function GithubInput({ url, setUrl, token, setToken, busy, onFetch }) {
   return (

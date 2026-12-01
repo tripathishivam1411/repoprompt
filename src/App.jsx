@@ -1,17 +1,17 @@
 import { useState, useMemo, useRef } from 'react';
 import JSZip from 'jszip';
-
+import { ThemeToggle } from './components/common/ThemeToggle';
 import { BIN } from './constants/filters';
 import { tok, extOf, excludedByDefault, pool, isTest } from './utils/formatters';
 import { parseRepo, ghApi, GhError } from './utils/github';
 import { buildOutput } from './utils/outputBuilders';
 import { walkEntry, stripRoot } from './utils/localFiles';
-
+import { TrustBanner } from './components/common/TrustBanner';
 import { FileTree, buildNodes } from './components/tree/FileTree';
 import { GithubInput } from './components/github/GithubInput';
 import { DropZone } from './components/local/DropZone';
 import { OutputPreview } from './components/preview/OutputPreview';
-
+import { FeedbackModal } from './components/common/FeedbackModal';
 
 export default function App() {
   const [mode, setMode] = useState('github');
@@ -33,6 +33,7 @@ export default function App() {
   const [rate, setRate] = useState(null);
   const [copied, setCopied] = useState(false);
   const [drag, setDrag] = useState(false);
+  const [feedbackOpen, setFeedbackOpen] = useState(false);
 
   const dirInput = useRef(null);
   const zipInput = useRef(null);
@@ -258,12 +259,13 @@ export default function App() {
   const tokens = tok(output);
   const ext = { md: '.md', xml: '.xml', txt: '.txt' }[style];
 
-  async function copy() {
+  async function copy(textToCopy) {
+    const content = typeof textToCopy === 'string' ? textToCopy : output;
     try {
-      await navigator.clipboard.writeText(output);
+      await navigator.clipboard.writeText(content);
     } catch {
       const t = document.createElement('textarea');
-      t.value = output;
+      t.value = content;
       document.body.appendChild(t);
       t.select();
       document.execCommand('copy');
@@ -276,7 +278,7 @@ export default function App() {
   function download() {
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([output], { type: 'text/plain;charset=utf-8' }));
-    a.download = name.replace(/[^\w.-]+/g, '-') + '-llm' + ext;
+    a.download = name.replace(/[^\w.-]+/g, '-') + '-prompt' + ext;
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   }
@@ -286,12 +288,27 @@ export default function App() {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 sm:py-12">
-      <header className="mb-8">
-        <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">Repo to LLM</h1>
-        <p className="mt-2 max-w-xl text-mute">
-          Turn a repository into one file you can paste into a model. Everything runs in this tab; nothing is uploaded anywhere.
-        </p>
+      <header className="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+        <div>
+          <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">RepoPrompt</h1>
+          <p className="mt-2 max-w-xl text-mute">
+            Turn any repository into structured XML, Markdown, or Plain Text prompts for LLMs. Everything runs in your browser.
+          </p>
+        </div>
+        <div className="flex items-center self-end sm:self-auto">
+          <button
+            type="button"
+            onClick={() => setFeedbackOpen(true)}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-panel px-3 py-2 text-xs font-medium text-ink transition hover:border-acc"
+          >
+            <span>💬</span>
+            <span>Feedback</span>
+          </button>
+          <ThemeToggle />
+        </div>
       </header>
+
+      <TrustBanner />
 
       <section className="rounded-xl border border-line bg-panel p-4 sm:p-5">
         <div className="mb-4 flex gap-1" role="tablist">
@@ -412,6 +429,31 @@ export default function App() {
           />
         </div>
       )}
+
+      {/* Semantic Footer with Formal Copyright */}
+      <footer className="mt-14 border-t border-line pt-6 pb-10 text-xs text-mute">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <p className="flex items-center gap-1">
+            <span>© {new Date().getFullYear()}</span>
+            <span className="font-semibold text-ink">RepoPrompt</span>.
+            <span>All rights reserved.</span>
+          </p>
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11px] text-mute/80">
+            <button
+              type="button"
+              onClick={() => setFeedbackOpen(true)}
+              className="text-acc hover:underline font-sans text-xs"
+            >
+              Suggest changes / Report
+            </button>
+            <span>•</span>
+            <span>Zero-Data Retention</span>
+            <span>•</span>
+            <span>Built for ChatGPT, Claude &amp; Gemini</span>
+          </div>
+        </div>
+      </footer>
+      <FeedbackModal isOpen={feedbackOpen} onClose={() => setFeedbackOpen(false)} />
     </div>
   );
 }

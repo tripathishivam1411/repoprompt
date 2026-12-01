@@ -1,6 +1,6 @@
-# Repo to LLM 📦 ➔ 🤖
+# RepoPrompt ⚡
 
-Turn entire code repositories, local folders, or `.zip` archives into clean, structured context files ready to paste directly into LLMs (Claude, ChatGPT, Gemini, etc.).
+Turn any GitHub repository or local directory into a single, clean, token-counted prompt for LLMs (ChatGPT, Claude, Gemini).
 
 Everything runs entirely in your browser client-side—no code, tokens, or files are ever uploaded to any backend.
 
