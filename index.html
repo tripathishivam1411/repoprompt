@@ -13,10 +13,11 @@
     <meta name="keywords" content="github repo to prompt, repo to prompt, codebase to prompt, repo to llm, github to chatgpt, repo to markdown, repo to xml, ingest codebase to claude, gemini prompt generator, git to text prompt, code prompt builder" />
     <meta name="author" content="RepoPrompt" />
     <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://codebase2txt.vercel.app/" />
 
    
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://repoprompt.vercel.app/" />
+    <meta property="og:url" content="https://codebase2txt.vercel.app/" />
     <meta property="og:title" content="RepoPrompt — Pack Codebases into LLM Context" />
     <meta property="og:description" content="Turn any GitHub repository or local folder into a single, clean prompt for Claude, ChatGPT, and Gemini. Zero-server telemetry, 100% private." />
     <meta property="og:site_name" content="RepoPrompt" />
@@ -68,7 +69,26 @@
     <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   </head>
   <body class="font-sans antialiased">
-    <div id="root"></div>
+    <div id="root">
+      <main style="box-sizing:border-box;max-width:48rem;margin:3rem auto;padding:0 1rem;font-family:system-ui,sans-serif;line-height:1.6;color:#20242a">
+        <h1>RepoPrompt</h1>
+        <p>Turn a public GitHub repository, local folder, or ZIP archive into a structured prompt that you can give to ChatGPT, Claude, Gemini, or another AI assistant.</p>
+        <h2>How it works</h2>
+        <ol>
+          <li>Provide a GitHub repository URL, choose a local folder, or select a ZIP archive.</li>
+          <li>Choose which files to include and select XML, Markdown, or plain-text output.</li>
+          <li>Copy or download the assembled prompt, then share it with your AI assistant.</li>
+        </ol>
+        <h2>Features</h2>
+        <ul>
+          <li>Runs in your browser; repository files are not uploaded to a RepoPrompt backend.</li>
+          <li>Filters common dependencies, build output, lockfiles, binaries, and test files.</li>
+          <li>Shows an interactive file tree and estimated token counts for the selected content.</li>
+          <li>Supports public GitHub repositories and subdirectories, local folders, and ZIP files.</li>
+        </ul>
+        <p>The interactive repository converter requires JavaScript. This summary and the <a href="/llms.txt">LLM-readable overview</a> are available without running JavaScript.</p>
+      </main>
+    </div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

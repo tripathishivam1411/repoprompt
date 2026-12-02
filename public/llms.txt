@@ -1,0 +1,30 @@
+# RepoPrompt
+
+> Convert a GitHub repository, local folder, or ZIP archive into structured context for AI assistants.
+
+RepoPrompt is a browser-based tool for preparing code repositories to share with ChatGPT, Claude, Gemini, and other large language models. It lets people select relevant files and exports their contents as XML, Markdown, or plain text.
+
+## How to use
+
+1. Enter a public GitHub repository URL (optionally including a branch or subdirectory), choose a local folder, or select a ZIP archive.
+2. Select the files to include and choose an output format.
+3. Copy or download the generated prompt and provide it to an AI assistant.
+
+## Features
+
+- Interactive repository file tree with per-file selection.
+- Optional filtering for dependencies, build output, lockfiles, binaries, and test files.
+- Estimated token counts and context-window indicators.
+- GitHub repositories, local folders, and ZIP archives as input sources.
+- XML, Markdown, and plain-text output formats.
+
+## Privacy
+
+Local folders and ZIP archives are processed in the browser and are not uploaded to a RepoPrompt backend. Fetching a public GitHub repository uses the GitHub API and raw GitHub content endpoints. An optional GitHub token is held in memory for the active page session.
+
+## Website
+
+- Main application: https://codebase2txt.vercel.app/
+- This overview: https://codebase2txt.vercel.app/llms.txt
+
+The interactive converter requires JavaScript. The main page includes a static summary for clients that do not execute JavaScript.
