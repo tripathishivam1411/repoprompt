@@ -4,6 +4,8 @@ Turn any GitHub repository or local directory into a single, clean, token-counte
 
 Everything runs entirely in your browser client-side—no code, tokens, or files are ever uploaded to any backend.
 
+The deployed home page includes a static summary for clients that do not execute JavaScript. An [LLM-readable overview](https://codebase2txt.vercel.app/llms.txt) is also published at `/llms.txt`.
+
 ---
 
 ## ✨ Features
