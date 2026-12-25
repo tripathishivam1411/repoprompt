@@ -7,12 +7,6 @@ Everything runs entirely in your browser client-side—no code, tokens, or files
 The deployed home page includes a static summary for clients that do not execute JavaScript. An [LLM-readable overview](https://codebase2txt.vercel.app/llms.txt) is also published at `/llms.txt`.
 
 ---
-
-## ✨ Features
-
-- **Multi-source Import**:
-  - **GitHub URL**: Directly fetch public repositories or subfolders using the GitHub Trees API.
-  - **Local Folder**: Drag-and-drop or pick local project directories directly in-browser.
   - **ZIP Archives**: Client-side unzipping and parsing using JSZip.
 - **Smart Filtering**:
   - Automatic exclusion of dependencies (`node_modules`, `vendor`, `.venv`, etc.).
