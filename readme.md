@@ -6,9 +6,7 @@ Everything runs entirely in your browser client-side—no code, tokens, or files
 
 The deployed home page includes a static summary for clients that do not execute JavaScript. An [LLM-readable overview](https://codebase2txt.vercel.app/llms.txt) is also published at `/llms.txt`.
 
----
-  - **ZIP Archives**: Client-side unzipping and parsing using JSZip.
-- **Smart Filtering**:
+
   - Automatic exclusion of dependencies (`node_modules`, `vendor`, `.venv`, etc.).
   - Filters out lockfiles, binaries, build outputs, and minified bundles by default.
   - One-click toggle to ignore unit and integration test files.
